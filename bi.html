@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <h1 class="logo">📊 Dashboard</h1>
+    <a href="index.html" class="nav-link">← Back to Library</a>
+  </div>
+</header>
+
+<main class="main">
+  <div class="dashboard-card">
+    <div class="dashboard-header">
+      <h2>Library Analytics</h2>
+      <p>Interactive Power BI Visualization</p>
+    </div>
+
+    <div class="iframe-wrapper">
+      <iframe
+        src="https://app.powerbi.com/view?r=eyJrIjoiODVkYzkxYmMtOTkwNC00NTE0LWFjMzgtMzA5ZjAyZWRkNzJlIiwidCI6ImU1OTE5YWQ3LTZkYWItNDdlOS04NWFmLTdiYWY4MDI3ZmZlNSJ9"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© <span id="year"></span> My Online Library</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Library Page</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body{
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f3f4f6;
+      overflow: hidden;
+      background: #070716;
+      position: relative;
+    }
+
+    /* ------------------- Animated Gradient Background ------------------- */
+    body::before{
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background: linear-gradient(120deg, #05050d, #0b1320, #3b0764, #0ea5e9);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ------------------- Floating Books Animation Layer ------------------- */
+    .books-bg{
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .book{
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.12;
+      animation: floatBooks linear infinite;
+      filter: blur(0.2px);
+    }
+
+    @keyframes floatBooks{
+      from{
+        transform: translateY(110vh) rotate(0deg);
+      }
+      to{
+        transform: translateY(-120px) rotate(360deg);
+      }
+    }
+
+    /* ------------------- Glass Card ------------------- */
+    .card{
+      width: min(560px, 92%);
+      padding: 32px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.55);
+      text-align: center;
+      animation: fadeUp 0.8s ease;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .title{
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle{
+      opacity: 0.85;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* ------------------- Library Search Bar ------------------- */
+    .search{
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .search input{
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.25);
+      color: white;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .search input::placeholder{
+      color: rgba(255,255,255,0.6);
+    }
+
+    .search button{
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      color: white;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      transition: 0.25s ease;
+    }
+
+    .search button:hover{
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    /* ------------------- Book Shelf Row ------------------- */
+    .shelf{
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shelf span{
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .shelf span:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.18);
+    }
+
+    /* little glow effect under card */
+    .glow{
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,255,200,0.18), transparent 60%);
+      z-index: -1;
+      filter: blur(35px);
+      animation: glowMove 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowMove{
+      from{ transform: translate(-20px,-20px); }
+      to{ transform: translate(30px,40px); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="glow"></div>
+
+  <!-- Floating Book Icons -->
+  <div class="books-bg">
+    <span class="book" style="left:10%; animation-duration:14s;">📘</span>
+    <span class="book" style="left:25%; animation-duration:18s; font-size:36px;">📚</span>
+    <span class="book" style="left:40%; animation-duration:22s;">📖</span>
+    <span class="book" style="left:55%; animation-duration:16s; font-size:34px;">📕</span>
+    <span class="book" style="left:70%; animation-duration:20s;">📗</span>
+    <span class="book" style="left:85%; animation-duration:24s; font-size:40px;">📙</span>
+  </div>
+
+  <!-- Main Card -->
+  <div class="card">
+    <div class="title">📚 Welcome to My Library</div>
+    <p class="subtitle">
+      Explore thousands of books, authors, and genres.
+      A magical library experience with an animated background ✨
+    </p>
+
+    <div class="search">
+      <input type="text" placeholder="Search books by title, author..." />
+      <button>Search</button>
+    </div>
+
+    <div class="shelf">
+      <span>📕 Fiction</span>
+      <span>📘 Programming</span>
+      <span>📗 History</span>
+      <span>📙 Science</span>
+      <span>📖 Poetry</span>
+    </div>
+  </div>
+
+  <script>
+    // random book positions + delays
+    document.querySelectorAll(".book").forEach((b) => {
+      b.style.top = Math.random() * 100 + "vh";
+      b.style.animationDelay = (-Math.random() * 10) + "s";
+    });
+  </script>
+
+</body>
+</html>

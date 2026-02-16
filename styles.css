@@ -1,0 +1,347 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.10), transparent 55%),
+              radial-gradient(circle at 10% 80%, rgba(120, 90, 255, 0.12), transparent 50%),
+              linear-gradient(135deg, #000000, #050505, #0a0a0a);
+  background-attachment: fixed;
+  color: white;
+
+  
+  animation: bgShift 7s infinite alternate ease-in-out;
+}
+
+
+
+.header {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(14px);
+  color: #f9fafb;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  max-width: 480px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(15, 23, 42, 0.6);
+  color: #f9fafb;
+  backdrop-filter: blur(8px);
+}
+
+.search-form input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(137, 87, 194, 0.6);
+}
+
+
+.search-form input::placeholder {
+  color: #6b7280;
+}
+
+.search-form button {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: #2563eb;
+  color: #f9fafb;
+  font-weight: 600;
+}
+
+.search-form button:hover {
+  background: #1d4ed8;
+}
+
+.main {
+  flex: 1;
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  width: 100%;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pagination {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pagination button {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.book-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  padding: 0.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 50px rgba(199, 129, 49, 0.35);
+}
+
+.book-cover {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  background: #e5e7eb;
+}
+
+.book-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.book-author {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.book-year {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.book-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.book-actions button,
+.book-actions a {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-read {
+  background: #10b981;
+  color: #ecfdf5;
+}
+
+.btn-read:hover {
+  background: #059669;
+}
+
+.btn-details {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.btn-details:hover {
+  background: #d1d5db;
+}
+
+.footer {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+
+.dashboard-card {
+  margin-top: 3rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.45),
+    0 0 60px rgba(99, 102, 241, 0.25);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.dashboard-header h2 {
+  font-size: 1.6rem;
+}
+
+.dashboard-header p {
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.iframe-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.iframe-wrapper:hover {
+  transform: scale(1.01);
+  box-shadow: 0 0 30px rgba(0, 200, 255, 0.35);
+}
+
+.iframe-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.nav {
+  display: flex;
+  gap: 1rem;
+  margin-left: 2rem;
+}
+
+
+.nav-link {
+  color: #f9fafb;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+/* ------------------- Floating Books Animation (ADDED) ------------------- */
+
+body{
+  overflow-x: hidden;
+}
+
+.books-bg{
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.book{
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.12;
+  animation: floatBooks linear infinite;
+  filter: blur(0.2px);
+}
+
+@keyframes floatBooks{
+  from{
+    transform: translateY(110vh) rotate(0deg);
+  }
+  to{
+    transform: translateY(-120px) rotate(360deg);
+  }
+}
+
+@keyframes bgShift {
+  0% {
+    background:
+      radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.10), transparent 55%),
+      radial-gradient(circle at 10% 80%, rgba(120, 90, 255, 0.12), transparent 50%),
+      linear-gradient(135deg, #000000, #050505, #0a0a0a);
+  }
+
+  50% {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.14), transparent 45%),
+      radial-gradient(circle at 80% 30%, rgba(0, 140, 255, 0.18), transparent 55%),
+      linear-gradient(135deg, #020617, #050b16, #0b1220);
+  }
+
+  100% {
+    background:
+      radial-gradient(circle at 80% 15%, rgba(255, 0, 128, 0.12), transparent 50%),
+      radial-gradient(circle at 30% 85%, rgba(0, 255, 150, 0.10), transparent 55%),
+      linear-gradient(135deg, #000000, #06010c, #12001a);
+  }
+}

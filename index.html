@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Online Book Library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Floating Book Background (ADDED) -->
+  <div class="books-bg">
+    <span class="book" style="left:10%; animation-duration:14s;">📘</span>
+    <span class="book" style="left:25%; animation-duration:18s; font-size:36px;">📚</span>
+    <span class="book" style="left:40%; animation-duration:22s;">📖</span>
+    <span class="book" style="left:55%; animation-duration:16s; font-size:34px;">📕</span>
+    <span class="book" style="left:70%; animation-duration:20s;">📗</span>
+    <span class="book" style="left:85%; animation-duration:24s; font-size:40px;">📙</span>
+  </div>
+
+ <header class="header">
+  <div class="header-inner">
+    <h1 class="logo">My Online Library</h1>
+
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="bi.html" class="nav-link">📊 Dashboard</a>
+    </nav>
+
+    <form id="searchForm" class="search-form">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by title, author..."
+      />
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+
+
+  <main class="main">
+    <section class="toolbar">
+      <span id="totalCount">Loading books...</span>
+      <div class="pagination">
+        <button id="prevPage">&laquo; Prev</button>
+        <span id="pageInfo"></span>
+        <button id="nextPage">Next &raquo;</button>
+      </div>
+    </section>
+
+    <section id="bookGrid" class="book-grid"></section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> My Online Library</p>
+  </footer>
+  
+  <script src="main.js">
+      
+    
+    document.querySelectorAll(".book").forEach((b) => {
+      b.style.top = Math.random() * 100 + "vh";
+      b.style.animationDelay = (-Math.random() * 10) + "s";
+    });
+  
+
+  </script>
+</body>
+</html>

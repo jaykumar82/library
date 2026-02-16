@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .recommendations-section {
+      margin-top: 2rem;
+      padding: 1.25rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .recommendations-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .recommendations-header h3 {
+      font-size: 1.2rem;
+      margin: 0;
+      color: #f9fafb;
+    }
+
+    .recommendations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .rec-card {
+      padding: 0.9rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rec-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+
+    .rec-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #f9fafb;
+      margin-bottom: 0.35rem;
+      line-height: 1.25;
+    }
+
+    .rec-meta {
+      font-size: 0.82rem;
+      opacity: 0.85;
+      margin-bottom: 0.25rem;
+      color: #e5e7eb;
+    }
+
+    .rec-score {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      opacity: 0.75;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">📖 Book Details</h1>
+      <a href="/index.html" style="color:#f9fafb;text-decoration:none;">← Back</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="bookDetailSection"></section>
+
+    <section class="recommendations-section">
+      <div class="recommendations-header">
+        <h3>Recommended Books</h3>
+        <span id="recStatus" style="opacity:0.8;"></span>
+      </div>
+
+      <div id="recommendations" class="recommendations-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> My Online Library</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+
+    // ✅ Load single book details
+    async function loadBook() {
+      const res = await fetch('/api/books/' + id);
+      const book = await res.json();
+
+      document.getElementById('bookDetailSection').innerHTML = `
+        <div class="book-detail-layout">
+          <div>
+            <img class="book-detail-cover" src="${book.coverImageUrl}" alt="${book.title}" />
+          </div>
+
+          <div>
+            <h2 class="book-title">${book.title}</h2>
+            <p class="book-author">by ${book.author}</p>
+            <p class="book-year">${book.year}</p>
+            <p class="book-description">${book.description}</p>
+
+            <div style="margin-top:1rem;">
+              <a class="btn-read" href="${book.fileUrl}" target="_blank">Open in New Tab</a>
+            </div>
+          </div>
+        </div>
+
+        <iframe
+          class="reader-frame"
+          src="${book.fileUrl.replace('http://','https://')}"
+        ></iframe>
+      `;
+    }
+
+    // ✅ Load recommendations (with debugging)
+    async function loadRecommendations(bookId) {
+      const recBox = document.getElementById("recommendations");
+      const statusEl = document.getElementById("recStatus");
+
+      recBox.innerHTML = "";
+      statusEl.textContent = "Loading...";
+
+      if (!bookId) {
+        statusEl.textContent = "Book ID missing";
+        recBox.innerHTML = `<p style="opacity:0.85;">Book ID not found in URL.</p>`;
+        return;
+      }
+
+      try {
+        const url = `/api/books/${bookId}/recommendations?topn=6`;
+        console.log("Fetching recommendations:", url);
+
+        const res = await fetch(url);
+
+        // ✅ server error handling
+        if (!res.ok) {
+          const text = await res.text();
+          console.error("Recommendations API error:", res.status, text);
+
+          statusEl.textContent = "Recommendations API failed";
+          recBox.innerHTML = `<p style="opacity:0.85;">Failed to load recommendations.</p>`;
+          return;
+        }
+
+        const recs = await res.json();
+        console.log("Recommendations response:", recs);
+
+        if (!Array.isArray(recs) || recs.length === 0) {
+          statusEl.textContent = "No recommendations found.";
+          recBox.innerHTML = `<p style="opacity:0.85;">No recommendations available.</p>`;
+          return;
+        }
+
+        statusEl.textContent = `Showing ${recs.length} books`;
+
+        recBox.innerHTML = recs.map(r => `
+          <div class="rec-card" onclick="window.location.href='/book.html?id=${r.id}'">
+            <div class="rec-title">${r.title || "Untitled"}</div>
+            <div class="rec-meta">Author: ${r.author || "Unknown"}</div>
+            <div class="rec-meta">Genre: ${r.genre || "-"}</div>
+            <div class="rec-score">Score: ${Number(r.score || 0).toFixed(3)}</div>
+          </div>
+        `).join("");
+
+      } catch (err) {
+        console.error("Recommendation fetch crashed:", err);
+        statusEl.textContent = "Failed to load recommendations";
+        recBox.innerHTML = `<p style="opacity:0.85;">Failed to load recommendations.</p>`;
+      }
+    }
+
+    // ✅ Run both
+    loadBook();
+    loadRecommendations(id);
+  </script>
+</body>
+</html>
